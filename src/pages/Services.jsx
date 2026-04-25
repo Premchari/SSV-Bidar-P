@@ -1,45 +1,143 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Check, ArrowRight, Camera, Heart, Users, Star, Award, Zap } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { motion as Motion } from 'framer-motion';
+import { Check, Camera, Heart, Users, Award, Zap, Baby, MonitorPlay, Plane, Video } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { getServicePhotos } from '../utils/studioStorage';
+import { getStudioVideos, getVideoSource } from '../utils/videoStorage';
 
 const Services = () => {
+  const ownerServicePhotos = useMemo(() => getServicePhotos(), []);
+  const [ownerServiceVideos, setOwnerServiceVideos] = useState([]);
+
+  useEffect(() => {
+    let isMounted = true;
+    getStudioVideos().then((videos) => {
+      if (isMounted) {
+        setOwnerServiceVideos(
+          videos
+            .filter((video) => video.placement === 'service')
+            .map((video) => ({ ...video, url: getVideoSource(video) }))
+        );
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const completeServices = [
+    { name: 'Pre-Wedding Shoot', description: 'Creative couple portraits and cinematic stories before the wedding.', icon: Heart },
+    { name: 'Post-Wedding Shoot', description: 'Relaxed couple sessions after the wedding with elegant styling.', icon: Camera },
+    { name: 'Cinematic Videography', description: 'Film-style coverage for weddings, events, reels, and highlights.', icon: Video },
+    { name: 'Candid Photography', description: 'Natural emotions, reactions, and moments captured beautifully.', icon: Users },
+    { name: 'Drone Shooting', description: 'Aerial shots for venues, outdoor events, processions, and films.', icon: Plane },
+    { name: 'LED Screen Display', description: 'Live display support for stages, weddings, and celebrations.', icon: MonitorPlay },
+    { name: 'Maternity Shoot', description: 'Graceful indoor and outdoor portraits for expecting mothers.', icon: Heart },
+    { name: 'Baby Shoot', description: 'Safe, gentle, and joyful sessions for baby milestones.', icon: Baby },
+    { name: 'Baby Props Studio', description: 'Theme-based baby portraits with props, backdrops, and studio styling.', icon: Award },
+    { name: 'Indoor & Outdoor Shooting', description: 'Custom shoots for families, brands, events, and personal memories.', icon: Zap }
+  ];
+
   const serviceCategories = [
     {
-      title: 'Wedding Photography',
-      subtitle: 'Capturing Timeless Love Stories',
-      description: 'Our wedding photography service focuses on cinematic storytelling, candid emotions, and the grand traditions of your big day.',
-      image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop',
-      features: ['Full day coverage (up to 12 hours)', '2 Lead Photographers', 'Candid & Traditional shots', '400+ High-res edited photos', 'Cinematic Wedding Highlight (5-7 mins)', 'Premium Photobook (12x18 inches)'],
-      price: 'Starting from ₹75,000',
-      id: 'wedding'
-    },
-    {
-      title: 'Pre-Wedding Shoots',
-      subtitle: 'Creative & Dreamy Moments',
-      description: 'A dedicated session for couples to express their chemistry in beautiful outdoor or indoor locations before the wedding.',
+      title: 'Pre-Wedding Shoot',
+      subtitle: 'Creative Couple Stories',
+      description: 'A styled couple session planned around your chemistry, outfits, location, and story. Perfect for invitations, reels, albums, and cinematic memories before the wedding.',
       image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2069&auto=format&fit=crop',
-      features: ['One day shoot (up to 8 hours)', 'Professional Lighting equipment', 'Costume change support', '100+ High-res edited photos', 'Creative Pre-wedding Teaser (1-2 mins)', 'Digital Gallery for sharing'],
-      price: 'Starting from ₹25,000',
+      features: ['Concept planning', 'Indoor & outdoor locations', 'Outfit guidance', 'Couple posing direction', 'Edited high-res photos', 'Short teaser video option'],
+      details: ['Location scouting', 'Creative mood board', 'Same-week preview'],
+      price: 'Custom packages available',
       id: 'pre-wedding'
     },
     {
-      title: 'Event Coverage',
-      subtitle: 'Moments from Every Occasion',
-      description: 'Comprehensive coverage for birthday parties, housewarming, anniversaries, corporate launches, and conferences.',
-      image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop',
-      features: ['Flexible hourly packages', 'Candid event highlights', 'On-the-spot photo printing (optional)', 'Instant digital delivery', 'Live video streaming (optional)', 'Professional sound & lighting'],
-      price: 'Starting from ₹15,000',
-      id: 'events'
+      title: 'Post-Wedding Shoot',
+      subtitle: 'Elegant After-Wedding Portraits',
+      description: 'A relaxed portrait session after the wedding rush, designed for graceful couple frames, family memories, and polished album additions.',
+      image: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=2070&auto=format&fit=crop',
+      features: ['Couple portraits', 'Family portrait options', 'Outdoor or studio setup', 'Soft cinematic lighting', 'Premium retouching', 'Album-ready edits'],
+      details: ['Flexible timing', 'Calm guided posing', 'Multiple looks'],
+      price: 'Custom packages available',
+      id: 'post-wedding'
     },
     {
-      title: 'Studio & Portraits',
-      subtitle: 'Professional Personal Branding',
-      description: 'High-quality studio portraits for portfolios, corporate profiles, fashion, and family sessions.',
+      title: 'Cinematic Videography',
+      subtitle: 'Film-Like Wedding & Event Stories',
+      description: 'Professional video coverage with emotional storytelling, smooth camera movement, color grading, music, and highlight edits for a premium film feel.',
+      image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop',
+      features: ['Full-event coverage', 'Highlight film', 'Cinematic teaser', 'Edited reels', 'Color-graded footage', 'Music-backed storytelling'],
+      details: ['Multi-angle coverage', 'Smooth stabilizer shots', 'Digital delivery'],
+      price: 'Custom packages available',
+      id: 'cinematic-videography'
+    },
+    {
+      title: 'Candid Photography',
+      subtitle: 'Real Emotions, Natural Frames',
+      description: 'Unposed, beautiful moments captured quietly as they happen. Ideal for weddings, engagements, ceremonies, birthdays, and family events.',
+      image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop',
+      features: ['Natural expressions', 'Ceremony coverage', 'Family moments', 'Guest interactions', 'Story-focused edits', 'Online gallery delivery'],
+      details: ['Discreet coverage', 'Fast key-shot previews', 'Emotion-first editing'],
+      price: 'Custom packages available',
+      id: 'candid-photography'
+    },
+    {
+      title: 'Drone Shooting',
+      subtitle: 'Aerial Views With Scale',
+      description: 'High-impact aerial visuals for venues, outdoor celebrations, processions, entrances, and cinematic wedding films.',
+      image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=2070&auto=format&fit=crop',
+      features: ['Aerial venue shots', 'Outdoor event coverage', 'Grand entry visuals', 'Cinematic flyovers', 'High-resolution clips', 'Video package integration'],
+      details: ['Pilot-managed shoot', 'Weather-aware planning', 'Venue-friendly approach'],
+      price: 'Custom packages available',
+      id: 'drone-shooting'
+    },
+    {
+      title: 'LED Screen Display',
+      subtitle: 'Live Event Display Support',
+      description: 'Professional LED display setup for weddings, receptions, stage programs, and live event visuals that make the venue feel bigger and brighter.',
+      image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070&auto=format&fit=crop',
+      features: ['LED screen setup', 'Live event display', 'Stage visuals', 'Photo/video playback', 'Reception support', 'On-site coordination'],
+      details: ['Event-ready setup', 'Display content support', 'Clean stage presentation'],
+      price: 'Custom packages available',
+      id: 'led-screen-display'
+    },
+    {
+      title: 'Maternity Shoot',
+      subtitle: 'Graceful Motherhood Portraits',
+      description: 'A comfortable maternity session with soft styling, elegant poses, and warm lighting for timeless pregnancy memories.',
+      image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1974&auto=format&fit=crop',
+      features: ['Indoor shoot', 'Outdoor shoot', 'Dress and pose guidance', 'Partner/family portraits', 'Soft retouching', 'Album-ready images'],
+      details: ['Comfort-first session', 'Gentle posing direction', 'Studio or natural light'],
+      price: 'Custom packages available',
+      id: 'maternity-shoot'
+    },
+    {
+      title: 'Baby Shoot',
+      subtitle: 'Tiny Milestones, Beautifully Saved',
+      description: 'A calm, safe, and joyful session for babies, birthdays, milestones, and family memories with soft light and gentle direction.',
+      image: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?q=80&w=1974&auto=format&fit=crop',
+      features: ['Milestone portraits', 'Family frames', 'Soft lighting', 'Baby-safe pacing', 'Edited digital photos', 'Print-ready selections'],
+      details: ['Baby-friendly timing', 'Gentle setup changes', 'Parent-assisted session'],
+      price: 'Custom packages available',
+      id: 'baby-shoot'
+    },
+    {
+      title: 'Baby Props Studio',
+      subtitle: 'Styled Themes & Studio Sets',
+      description: 'Theme-based baby portraits with curated props, backdrops, studio lighting, and playful styling for adorable keepsake photos.',
       image: 'https://images.unsplash.com/photo-1509130298739-651801c76e96?q=80&w=2070&auto=format&fit=crop',
-      features: ['Studio session (2-3 hours)', 'Professional retouching', 'Multiple backdrop options', '20+ High-res edited portraits', 'Fast 48-hour delivery', 'Social media optimized files'],
-      price: 'Starting from ₹8,000',
-      id: 'studio'
+      features: ['Theme props', 'Studio backdrops', 'Soft studio lighting', 'Birthday setups', 'Creative styling', 'Retouched final photos'],
+      details: ['Multiple themes', 'Clean studio setup', 'Parent-approved styling'],
+      price: 'Custom packages available',
+      id: 'baby-props-studio'
+    },
+    {
+      title: 'Indoor & Outdoor Shooting',
+      subtitle: 'Flexible Shoots For Every Story',
+      description: 'Custom photography and videography for portraits, families, brands, ceremonies, events, and any personal indoor or outdoor requirement.',
+      image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1976&auto=format&fit=crop',
+      features: ['Indoor portraits', 'Outdoor portraits', 'Family sessions', 'Brand shoots', 'Event coverage', 'Custom creative direction'],
+      details: ['Flexible locations', 'Lighting support', 'Shoot plan included'],
+      price: 'Custom packages available',
+      id: 'indoor-outdoor-shooting'
     }
   ];
 
@@ -47,97 +145,159 @@ const Services = () => {
     <div className="pt-32 pb-24 bg-primary min-h-screen">
       <div className="container mx-auto px-6">
         <div className="text-center mb-20">
-          <motion.span
+          <Motion.span
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="text-accent uppercase tracking-[0.5em] text-sm block mb-4"
           >
             What We Do
-          </motion.span>
-          <motion.h1
+          </Motion.span>
+          <Motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             className="text-5xl md:text-7xl font-serif mb-8 text-white"
           >
             Our Services
-          </motion.h1>
+          </Motion.h1>
           <p className="max-w-3xl mx-auto text-gray-400 text-lg md:text-xl font-light leading-relaxed">
-            Professional photography tailored to your needs. From grand weddings to intimate portraits, we capture every detail with excellence.
+            Professional photography and videography tailored to your needs. From wedding stories to baby portraits, drone visuals, and LED display support, we capture every detail with excellence.
           </p>
         </div>
 
-        <div className="space-y-32">
+        <section className="mb-32">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            {completeServices.map((service, index) => {
+              const Icon = service.icon;
+              return (
+                <Motion.div
+                  key={service.name}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.45, delay: index * 0.04 }}
+                  viewport={{ once: true }}
+                  className="bg-gradient-to-b from-white/10 to-white/[0.03] border border-white/10 p-6 rounded-sm hover:border-accent/50 hover:-translate-y-1 transition-all min-h-56 shadow-xl shadow-black/20"
+                >
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="text-accent text-xs font-bold tracking-widest">{String(index + 1).padStart(2, '0')}</span>
+                    <Icon className="w-7 h-7 text-accent" />
+                  </div>
+                  <h2 className="text-xl font-serif text-white mb-3 leading-tight">{service.name}</h2>
+                  <p className="text-sm text-gray-400 leading-relaxed">{service.description}</p>
+                </Motion.div>
+              );
+            })}
+          </div>
+        </section>
+
+        <div className="space-y-24">
           {serviceCategories.map((service, index) => (
-            <motion.div
+            <Motion.div
               key={service.id}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
-              className={`flex flex-col lg:flex-row gap-16 items-center ${
+              className={`relative overflow-hidden border border-white/10 bg-white/[0.03] p-5 md:p-8 lg:p-10 shadow-2xl shadow-black/30 flex flex-col lg:flex-row gap-10 lg:gap-16 items-center ${
                 index % 2 !== 0 ? 'lg:flex-row-reverse' : ''
               }`}
             >
-              <div className="lg:w-1/2 relative group">
-                <div className="relative z-10 overflow-hidden rounded-sm aspect-[4/5] md:aspect-video lg:aspect-[4/5] shadow-2xl">
+              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent"></div>
+              <div className="lg:w-1/2 relative group w-full">
+                <div className="relative z-10 overflow-hidden rounded-sm aspect-[4/5] md:aspect-video lg:aspect-[4/5] shadow-2xl bg-secondary">
                   <img
                     src={service.image}
                     alt={service.title}
                     className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent opacity-70 group-hover:opacity-45 transition-opacity"></div>
+                  <div className="absolute left-5 top-5 border border-white/20 bg-black/40 backdrop-blur px-4 py-2">
+                    <span className="text-accent text-xs font-bold tracking-[0.3em]">{String(index + 1).padStart(2, '0')}</span>
+                  </div>
                 </div>
-                <div className={`absolute top-1/2 -translate-y-1/2 w-48 h-48 border-2 border-accent rounded-full -z-10 opacity-20 ${
+                <div className={`absolute top-1/2 -translate-y-1/2 w-48 h-48 border border-accent -z-10 opacity-20 ${
                   index % 2 !== 0 ? '-right-12' : '-left-12'
                 }`}></div>
               </div>
 
-              <div className="lg:w-1/2">
-                <span className="text-accent text-sm uppercase tracking-widest font-bold mb-4 block italic">{service.subtitle}</span>
-                <h2 className="text-4xl md:text-5xl font-serif text-white mb-6 uppercase tracking-tight">{service.title}</h2>
+              <div className="lg:w-1/2 w-full">
+                <span className="text-accent text-xs uppercase tracking-[0.35em] font-bold mb-4 block">{service.subtitle}</span>
+                <h2 className="text-3xl md:text-5xl font-serif text-white mb-6 uppercase tracking-tight leading-none">{service.title}</h2>
                 <p className="text-gray-400 text-lg mb-8 leading-relaxed">
                   {service.description}
                 </p>
+
+                <div className="flex flex-wrap gap-3 mb-8">
+                  {service.details.map((detail) => (
+                    <span key={detail} className="border border-accent/30 bg-accent/10 px-4 py-2 text-xs uppercase tracking-widest text-accent">
+                      {detail}
+                    </span>
+                  ))}
+                </div>
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
                   {service.features.map((feature, i) => (
                     <div key={i} className="flex items-center space-x-3 text-gray-300">
-                      <div className="w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center shrink-0">
+                      <div className="w-6 h-6 rounded-full bg-accent/15 border border-accent/30 flex items-center justify-center shrink-0">
                         <Check size={12} className="text-accent" />
                       </div>
                       <span className="text-sm tracking-wide">{feature}</span>
                     </div>
                   ))}
                 </div>
-                <div className="bg-white/5 border border-white/10 p-8 rounded-sm mb-8 flex flex-col md:flex-row justify-between items-center gap-6 group hover:border-accent transition-colors">
+                <div className="bg-black/30 border border-white/10 p-6 md:p-8 rounded-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 group hover:border-accent/70 transition-colors">
                   <div>
                     <span className="text-accent uppercase text-xs tracking-widest block mb-2 font-bold">Pricing Guide</span>
                     <h4 className="text-2xl font-serif text-white">{service.price}</h4>
+                    <p className="text-gray-500 text-sm mt-2">Final quote depends on date, location, duration, and deliverables.</p>
                   </div>
-                  <Link to="/contact" className="btn-primary group-hover:scale-105 transition-transform px-10">Select Package</Link>
+                  <Link to="/contact" className="btn-primary group-hover:scale-105 transition-transform px-10 whitespace-nowrap">Book This Service</Link>
                 </div>
+
+                {(ownerServicePhotos.filter((photo) => photo.service === service.title).length > 0 ||
+                  ownerServiceVideos.filter((video) => video.service === service.title).length > 0) && (
+                  <div className="mt-8">
+                    <span className="text-accent uppercase text-xs tracking-widest block mb-4 font-bold">Recent Studio Uploads</span>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                      {ownerServiceVideos
+                        .filter((video) => video.service === service.title)
+                        .slice(0, 3)
+                        .map((video) => (
+                          <div key={video.id} className="relative overflow-hidden border border-white/10 aspect-video rounded-sm bg-black group">
+                            <video src={video.url} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" controls preload="metadata" />
+                            <div className="absolute inset-x-0 bottom-0 bg-black/75 p-2">
+                              <p className="text-white text-xs truncate">{video.title}</p>
+                            </div>
+                          </div>
+                        ))}
+                      {ownerServicePhotos
+                        .filter((photo) => photo.service === service.title)
+                        .slice(0, 6)
+                        .map((photo) => (
+                          <div key={photo.id} className="relative overflow-hidden border border-white/10 aspect-video rounded-sm group">
+                            <img src={photo.url} alt={photo.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                            <div className="absolute inset-x-0 bottom-0 bg-black/75 p-2">
+                              <p className="text-white text-xs truncate">{photo.title}</p>
+                            </div>
+                          </div>
+                        ))}
+                    </div>
+                  </div>
+                )}
               </div>
-            </motion.div>
+            </Motion.div>
           ))}
         </div>
 
-        {/* Specialized Services */}
-        <section className="mt-40 pt-24 border-t border-white/5">
-          <div className="text-center mb-20">
-            <h2 className="text-3xl md:text-5xl font-serif text-white mb-6">Also Specializing In</h2>
-            <div className="w-12 h-1 bg-accent mx-auto mb-12"></div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-              {[
-                { icon: <Heart className="w-8 h-8"/>, name: 'Maternity' },
-                { icon: <Award className="w-8 h-8"/>, name: 'Baby Shoot' },
-                { icon: <Users className="w-8 h-8"/>, name: 'Family' },
-                { icon: <Zap className="w-8 h-8"/>, name: 'Corporate' }
-              ].map((item, i) => (
-                <div key={i} className="flex flex-col items-center p-8 bg-secondary border border-white/5 hover:border-accent/30 transition-all rounded-sm group hover:-translate-y-2">
-                  <div className="text-accent mb-4 transform group-hover:scale-125 transition-transform duration-300">{item.icon}</div>
-                  <span className="text-white text-sm uppercase tracking-widest font-medium">{item.name}</span>
-                </div>
-              ))}
+        <section className="mt-32 border border-white/10 bg-gradient-to-r from-white/[0.07] via-white/[0.03] to-accent/10 p-8 md:p-12">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+            <div className="max-w-3xl">
+              <span className="text-accent uppercase tracking-[0.35em] text-xs font-bold block mb-4">Plan Your Shoot</span>
+              <h2 className="text-3xl md:text-5xl font-serif text-white mb-5">Need a custom service combination?</h2>
+              <p className="text-gray-400 text-lg leading-relaxed">
+                Combine photography, videography, drone, LED display, studio props, and outdoor coverage into one clean package for your event.
+              </p>
             </div>
+            <Link to="/contact" className="btn-primary whitespace-nowrap">Get a Quote</Link>
           </div>
         </section>
       </div>

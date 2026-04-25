@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, MessageCircle, Clock, CheckCircle2, ChevronRight } from 'lucide-react';
 
 const Contact = () => {
@@ -40,20 +40,20 @@ const Contact = () => {
     <div className="pt-32 pb-24 bg-primary min-h-screen">
       <div className="container mx-auto px-6">
         <div className="text-center mb-24">
-          <motion.span
+          <Motion.span
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="text-accent uppercase tracking-[0.5em] text-sm block mb-4"
           >
             Get In Touch
-          </motion.span>
-          <motion.h1
+          </Motion.span>
+          <Motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             className="text-4xl md:text-8xl font-serif mb-8 text-white uppercase tracking-tight"
           >
             Contact Us
-          </motion.h1>
+          </Motion.h1>
           <div className="w-24 h-1 bg-accent mx-auto"></div>
         </div>
 
@@ -64,7 +64,7 @@ const Contact = () => {
               <h2 className="text-3xl font-serif text-white mb-8 tracking-widest uppercase italic">Contact Details</h2>
               <div className="space-y-8">
                 {contactInfo.map((info, i) => (
-                  <motion.div
+                  <Motion.div
                     key={i}
                     initial={{ x: -30, opacity: 0 }}
                     whileInView={{ x: 0, opacity: 1 }}
@@ -80,7 +80,7 @@ const Contact = () => {
                       <p className="text-xl text-white font-medium mb-1">{info.value}</p>
                       <p className="text-gray-500 text-sm italic">{info.sub}</p>
                     </div>
-                  </motion.div>
+                  </Motion.div>
                 ))}
               </div>
             </div>
@@ -104,7 +104,7 @@ const Contact = () => {
 
           {/* Contact Form */}
           <div className="lg:col-span-7">
-            <motion.div
+            <Motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.8 }}
@@ -229,7 +229,7 @@ const Contact = () => {
                 </>
               )}
               <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 -translate-y-1/2 translate-x-1/2 rounded-full rotate-45 border border-white/5 pointer-events-none"></div>
-            </motion.div>
+            </Motion.div>
           </div>
         </div>
 

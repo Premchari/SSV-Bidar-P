@@ -1,42 +1,73 @@
-import React, { useEffect, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React from 'react';
+import { motion as Motion, useScroll, useTransform } from 'framer-motion';
 import { Camera, Heart, Users, Calendar, Award, ArrowRight, Play, Star, Instagram, Facebook, Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Home = () => {
-  const [isLoaded, setIsLoaded] = useState(false);
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 500], [0, 200]);
   const opacity = useTransform(scrollY, [0, 300], [1, 0]);
 
-  useEffect(() => {
-    setIsLoaded(true);
-  }, []);
-
   const services = [
     {
-      title: 'Wedding Photography',
-      description: 'Capturing your special day with a cinematic and emotional touch.',
-      image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop',
-      id: 'wedding'
-    },
-    {
       title: 'Pre-Wedding Shoot',
-      description: 'Dreamy and creative storytelling moments before the big day.',
+      description: 'Creative couple portraits with cinematic styling before the big day.',
       image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2069&auto=format&fit=crop',
       id: 'pre-wedding'
     },
     {
-      title: 'Event Coverage',
-      description: 'Professional coverage for all your corporate and private events.',
-      image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop',
-      id: 'events'
+      title: 'Post-Wedding Shoot',
+      description: 'Elegant after-wedding sessions for relaxed, memorable portraits.',
+      image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2069&auto=format&fit=crop',
+      id: 'post-wedding'
     },
     {
-      title: 'Studio Portraits',
-      description: 'High-end portraits and fashion photography in a studio setting.',
+      title: 'Cinematic Videography',
+      description: 'Film-style wedding and event videos with emotional storytelling.',
+      image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop',
+      id: 'cinematic-videography'
+    },
+    {
+      title: 'Candid Photography',
+      description: 'Natural, emotional moments captured as they happen.',
+      image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop',
+      id: 'candid-photography'
+    },
+    {
+      title: 'Drone Shooting',
+      description: 'Aerial visuals for grand venues, outdoor events, and cinematic films.',
+      image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=2070&auto=format&fit=crop',
+      id: 'drone-shooting'
+    },
+    {
+      title: 'LED Screen Display',
+      description: 'Live display support for weddings, events, and stage programs.',
+      image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070&auto=format&fit=crop',
+      id: 'led-screen'
+    },
+    {
+      title: 'Maternity Shoot',
+      description: 'Graceful pregnancy portraits with studio and outdoor options.',
+      image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1974&auto=format&fit=crop',
+      id: 'maternity-shoot'
+    },
+    {
+      title: 'Baby Shoot',
+      description: 'Soft, safe, and joyful photo sessions for little milestones.',
+      image: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?q=80&w=1974&auto=format&fit=crop',
+      id: 'baby-shoot'
+    },
+    {
+      title: 'Baby Props Studio',
+      description: 'Theme-based baby portraits with props, backdrops, and styling.',
       image: 'https://images.unsplash.com/photo-1509130298739-651801c76e96?q=80&w=2070&auto=format&fit=crop',
-      id: 'studio'
+      id: 'baby-props-studio'
+    },
+    {
+      title: 'Indoor & Outdoor Shooting',
+      description: 'Flexible shoots for any personal, family, brand, or event need.',
+      image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1976&auto=format&fit=crop',
+      id: 'indoor-outdoor-shooting'
     }
   ];
 
@@ -61,44 +92,22 @@ const Home = () => {
     }
   ];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.3
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut"
-      }
-    }
-  };
-
   return (
     <div className="overflow-x-hidden">
       {/* Hero Section */}
       <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
-        <motion.div style={{ y: y1 }} className="absolute inset-0 z-0">
+        <Motion.div style={{ y: y1 }} className="absolute inset-0 z-0">
           <img
             src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2071&auto=format&fit=crop"
             alt="Hero Background"
             className="w-full h-full object-cover brightness-50"
           />
-        </motion.div>
+        </Motion.div>
         
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-primary z-[1]"></div>
         
         <div className="relative z-10 text-center px-6">
-          <motion.div
+          <Motion.div
             initial={{ y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 1, delay: 0.5 }}
@@ -115,22 +124,22 @@ const Home = () => {
               <Link to="/contact" className="btn-primary w-full md:w-auto">Book a Session</Link>
               <Link to="/portfolio" className="btn-outline w-full md:w-auto">View Portfolio</Link>
             </div>
-          </motion.div>
+          </Motion.div>
         </div>
 
-        <motion.div 
+        <Motion.div 
           style={{ opacity }}
           className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 animate-bounce"
         >
           <div className="w-[1px] h-20 bg-gradient-to-b from-accent to-transparent"></div>
-        </motion.div>
+        </Motion.div>
       </section>
 
       {/* Intro Section */}
       <section className="py-24 bg-primary relative">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <motion.div
+            <Motion.div
               initial={{ x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ duration: 1 }}
@@ -145,9 +154,9 @@ const Home = () => {
                 />
               </div>
               <div className="absolute top-0 left-0 w-full h-full border-2 border-accent rounded-lg z-0 -translate-x-4 translate-y-4 opacity-50"></div>
-            </motion.div>
+            </Motion.div>
 
-            <motion.div
+            <Motion.div
               initial={{ x: 100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ duration: 1 }}
@@ -171,7 +180,7 @@ const Home = () => {
               <Link to="/about" className="text-accent font-bold uppercase tracking-widest flex items-center hover:translate-x-2 transition-transform">
                 Read More About Us <ArrowRight className="ml-2 w-4 h-4" />
               </Link>
-            </motion.div>
+            </Motion.div>
           </div>
         </div>
       </section>
@@ -185,9 +194,9 @@ const Home = () => {
             <div className="w-24 h-1 bg-accent mx-auto"></div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
             {services.map((service, index) => (
-              <motion.div
+              <Motion.div
                 key={service.id}
                 initial={{ y: 50, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
@@ -209,7 +218,7 @@ const Home = () => {
                     Explore Details <ArrowRight className="ml-2 w-4 h-4 group-hover/link:translate-x-2 transition-transform" />
                   </Link>
                 </div>
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
         </div>
@@ -261,7 +270,7 @@ const Home = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             {testimonials.map((t, index) => (
-              <motion.div
+              <Motion.div
                 key={index}
                 initial={{ y: 30, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
@@ -279,7 +288,7 @@ const Home = () => {
                   <h4 className="text-white font-serif text-lg">{t.name}</h4>
                   <p className="text-accent text-xs uppercase tracking-widest mt-1">{t.role}</p>
                 </div>
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
         </div>
@@ -295,7 +304,7 @@ const Home = () => {
           />
         </div>
         <div className="container mx-auto px-6 relative z-10 text-center">
-          <motion.div
+          <Motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             transition={{ duration: 1 }}
@@ -314,7 +323,7 @@ const Home = () => {
                 <span className="text-lg font-serif">+91 84318 12193</span>
               </a>
             </div>
-          </motion.div>
+          </Motion.div>
         </div>
       </section>
     </div>

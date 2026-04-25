@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Camera } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -22,6 +22,7 @@ const Navbar = () => {
     { name: 'Services', path: '/services' },
     { name: 'About', path: '/about' },
     { name: 'Contact', path: '/contact' },
+    { name: 'Admin', path: '/admin' },
   ];
 
   return (
@@ -31,12 +32,12 @@ const Navbar = () => {
       }`}
     >
       <div className="container mx-auto px-6 flex justify-between items-center">
-        <Link to="/" className="flex items-center space-x-2 group">
-          <Camera className="w-8 h-8 text-accent group-hover:rotate-12 transition-transform duration-300" />
-          <div className="flex flex-col">
-            <span className="text-2xl font-serif font-bold tracking-tighter text-white">SSV</span>
-            <span className="text-[10px] uppercase tracking-[0.2em] text-accent leading-none">Photo Studio</span>
-          </div>
+        <Link to="/" className="group flex items-center">
+          <img
+            src="/ssv-photography-logo-cropped.png"
+            alt="SSV Photography Videography and Films"
+            className="h-12 md:h-14 w-auto max-w-[190px] object-contain transition-transform duration-300 group-hover:scale-105"
+          />
         </Link>
 
         {/* Desktop Menu */}
@@ -66,7 +67,7 @@ const Navbar = () => {
       {/* Mobile Menu */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -93,7 +94,7 @@ const Navbar = () => {
                 Book Now
               </Link>
             </div>
-          </motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
     </nav>

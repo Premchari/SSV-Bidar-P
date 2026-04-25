@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { Camera, Users, Award, ShieldCheck, Heart, Star, Sparkles, BookOpen } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -37,27 +37,27 @@ const About = () => {
       <div className="container mx-auto px-6">
         {/* Header */}
         <div className="text-center mb-24">
-          <motion.span
+          <Motion.span
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="text-accent uppercase tracking-[0.5em] text-sm block mb-4"
           >
             The Journey of SSV
-          </motion.span>
-          <motion.h1
+          </Motion.span>
+          <Motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             className="text-4xl md:text-8xl font-serif mb-8 text-white uppercase tracking-tight"
           >
             Our Story
-          </motion.h1>
+          </Motion.h1>
           <div className="w-24 h-1 bg-accent mx-auto"></div>
         </div>
 
         {/* Story Section */}
         <section className="mb-40">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-            <motion.div
+            <Motion.div
               initial={{ x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ duration: 1 }}
@@ -82,8 +82,8 @@ const About = () => {
                   <span className="text-xs uppercase tracking-widest text-gray-500 font-bold">Projects Completed</span>
                 </div>
               </div>
-            </motion.div>
-            <motion.div
+            </Motion.div>
+            <Motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
               transition={{ duration: 1 }}
@@ -98,7 +98,7 @@ const About = () => {
                 />
               </div>
               <div className="absolute -bottom-10 -right-10 w-48 h-48 bg-accent/10 border border-accent/20 rounded-full -z-10 animate-pulse"></div>
-            </motion.div>
+            </Motion.div>
           </div>
         </section>
 
@@ -106,7 +106,7 @@ const About = () => {
         <section className="mb-40 py-20 bg-secondary rounded-sm border border-white/5 relative overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 container mx-auto px-6 relative z-10">
             {stats.map((stat, i) => (
-              <motion.div
+              <Motion.div
                 key={i}
                 initial={{ y: 30, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
@@ -117,7 +117,7 @@ const About = () => {
                 <div className="text-accent mb-6 transform group-hover:scale-125 transition-transform duration-300">{stat.icon}</div>
                 <h3 className="text-4xl font-serif text-white mb-2">{stat.value}</h3>
                 <p className="text-gray-500 text-xs uppercase tracking-[0.3em] font-bold">{stat.label}</p>
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
           <div className="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
@@ -132,7 +132,7 @@ const About = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             {team.map((member, i) => (
-              <motion.div
+              <Motion.div
                 key={i}
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -150,7 +150,7 @@ const About = () => {
                   <a href="#" className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:bg-accent hover:text-primary transition-all duration-300"><Camera size={14} /></a>
                   <a href="#" className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:bg-accent hover:text-primary transition-all duration-300"><Heart size={14} /></a>
                 </div>
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
         </section>
