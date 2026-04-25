@@ -47,18 +47,18 @@ const Portfolio = () => {
   return (
     <div className="pt-32 pb-24 bg-primary min-h-screen">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
+        <div className="text-center mb-12 md:mb-16">
           <Motion.span
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-accent uppercase tracking-[0.5em] text-sm block mb-4"
+            className="text-accent uppercase tracking-[0.3em] md:tracking-[0.5em] text-xs md:text-sm block mb-4"
           >
             Our Gallery
           </Motion.span>
           <Motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            className="text-5xl md:text-7xl font-serif mb-8 text-white"
+            className="text-3xl md:text-5xl lg:text-7xl font-serif mb-6 md:mb-8 text-white"
           >
             Portfolio
           </Motion.h1>
@@ -90,7 +90,7 @@ const Portfolio = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.5 }}
-                className="group relative h-[400px] overflow-hidden rounded-sm cursor-pointer shadow-2xl border border-white/10"
+                className="group relative h-64 md:h-[400px] overflow-hidden rounded-sm cursor-pointer shadow-2xl border border-white/10"
                 onClick={() => setSelectedMedia(photo)}
               >
                 {photo.mediaType === 'video' ? (
@@ -112,7 +112,7 @@ const Portfolio = () => {
                   <div className="w-12 h-12 rounded-full border border-accent flex items-center justify-center text-accent mb-4 transform translate-y-4 group-hover:translate-y-0 transition-transform">
                     {photo.mediaType === 'video' ? <Play size={24} /> : <Eye size={24} />}
                   </div>
-                  <h3 className="text-xl font-serif text-white uppercase tracking-widest">{photo.title}</h3>
+                  <h3 className="text-lg md:text-xl font-serif text-white uppercase tracking-widest">{photo.title}</h3>
                   <p className="text-accent text-[10px] uppercase tracking-[0.4em] mt-2">{photo.category}</p>
                 </div>
               </Motion.div>
@@ -165,7 +165,7 @@ const Portfolio = () => {
                 />
               )}
               <div className="mt-6 text-center">
-                <h2 className="text-3xl font-serif text-white uppercase tracking-widest mb-2">{selectedMedia.title}</h2>
+                <h2 className="text-2xl md:text-3xl font-serif text-white uppercase tracking-widest mb-2">{selectedMedia.title}</h2>
                 <div className="flex items-center justify-center space-x-4 text-accent text-sm tracking-widest uppercase">
                   <span>{selectedMedia.category}</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-accent/50"></span>

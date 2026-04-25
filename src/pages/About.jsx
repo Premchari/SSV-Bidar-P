@@ -36,27 +36,27 @@ const About = () => {
     <div className="pt-32 pb-24 bg-primary min-h-screen">
       <div className="container mx-auto px-6">
         {/* Header */}
-        <div className="text-center mb-24">
+        <div className="text-center mb-16 md:mb-24">
           <Motion.span
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-accent uppercase tracking-[0.5em] text-sm block mb-4"
+            className="text-accent uppercase tracking-[0.3em] md:tracking-[0.5em] text-xs md:text-sm block mb-4"
           >
             The Journey of SSV
           </Motion.span>
           <Motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            className="text-4xl md:text-8xl font-serif mb-8 text-white uppercase tracking-tight"
+            className="text-3xl md:text-6xl lg:text-8xl font-serif mb-6 md:mb-8 text-white uppercase tracking-tight"
           >
             Our Story
           </Motion.h1>
-          <div className="w-24 h-1 bg-accent mx-auto"></div>
+          <div className="w-16 md:w-24 h-1 bg-accent mx-auto"></div>
         </div>
 
         {/* Story Section */}
-        <section className="mb-40">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+        <section className="mb-20 md:mb-40">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-20 items-center">
             <Motion.div
               initial={{ x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
@@ -65,20 +65,20 @@ const About = () => {
               className="space-y-8"
             >
               <h2 className="text-4xl font-serif text-white tracking-widest uppercase">Shree Siddhi Vinayak</h2>
-              <p className="text-gray-400 text-lg leading-relaxed">
+              <p className="text-gray-400 text-base md:text-lg leading-relaxed">
                 Founded in 2014 by Shree Vinayak, SSV Photo Studio began with a simple vision: to transform fleeting moments into perpetual memories. What started as a small passion project in Bangalore has grown into a leading name in cinematic photography across India.
               </p>
-              <p className="text-gray-400 text-lg leading-relaxed">
+              <p className="text-gray-400 text-base md:text-lg leading-relaxed">
                 Our philosophy is simple: we don't just "take" photos; we craft stories. We believe that every individual, every couple, and every family has a unique narrative that deserves to be told with elegance, authenticity, and a touch of cinematic flair.
               </p>
-              <div className="flex items-center space-x-6">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-6">
                 <div className="flex flex-col">
-                  <span className="text-3xl font-serif text-accent">10+</span>
+                  <span className="text-2xl md:text-3xl font-serif text-accent">10+</span>
                   <span className="text-xs uppercase tracking-widest text-gray-500 font-bold">Years of Excellence</span>
                 </div>
-                <div className="w-12 h-[1px] bg-white/10"></div>
+                <div className="w-12 h-[1px] bg-white/10 hidden sm:block"></div>
                 <div className="flex flex-col">
-                  <span className="text-3xl font-serif text-accent">2500+</span>
+                  <span className="text-2xl md:text-3xl font-serif text-accent">2500+</span>
                   <span className="text-xs uppercase tracking-widest text-gray-500 font-bold">Projects Completed</span>
                 </div>
               </div>

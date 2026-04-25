@@ -144,22 +144,22 @@ const Services = () => {
   return (
     <div className="pt-32 pb-24 bg-primary min-h-screen">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-20">
+        <div className="text-center mb-16 md:mb-20">
           <Motion.span
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-accent uppercase tracking-[0.5em] text-sm block mb-4"
+            className="text-accent uppercase tracking-[0.3em] md:tracking-[0.5em] text-xs md:text-sm block mb-4"
           >
             What We Do
           </Motion.span>
           <Motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            className="text-5xl md:text-7xl font-serif mb-8 text-white"
+            className="text-3xl md:text-5xl lg:text-7xl font-serif mb-6 md:mb-8 text-white"
           >
             Our Services
           </Motion.h1>
-          <p className="max-w-3xl mx-auto text-gray-400 text-lg md:text-xl font-light leading-relaxed">
+          <p className="max-w-3xl mx-auto text-gray-400 text-base md:text-lg lg:text-xl font-light leading-relaxed">
             Professional photography and videography tailored to your needs. From wedding stories to baby portraits, drone visuals, and LED display support, we capture every detail with excellence.
           </p>
         </div>
@@ -189,7 +189,7 @@ const Services = () => {
           </div>
         </section>
 
-        <div className="space-y-24">
+        <div className="space-y-16 md:space-y-24">
           {serviceCategories.map((service, index) => (
             <Motion.div
               key={service.id}
@@ -197,7 +197,7 @@ const Services = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
-              className={`relative overflow-hidden border border-white/10 bg-white/[0.03] p-5 md:p-8 lg:p-10 shadow-2xl shadow-black/30 flex flex-col lg:flex-row gap-10 lg:gap-16 items-center ${
+              className={`relative overflow-hidden border border-white/10 bg-white/[0.03] p-4 md:p-5 lg:p-10 shadow-2xl shadow-black/30 flex flex-col lg:flex-row gap-8 md:gap-10 lg:gap-16 items-center ${
                 index % 2 !== 0 ? 'lg:flex-row-reverse' : ''
               }`}
             >
@@ -221,8 +221,8 @@ const Services = () => {
 
               <div className="lg:w-1/2 w-full">
                 <span className="text-accent text-xs uppercase tracking-[0.35em] font-bold mb-4 block">{service.subtitle}</span>
-                <h2 className="text-3xl md:text-5xl font-serif text-white mb-6 uppercase tracking-tight leading-none">{service.title}</h2>
-                <p className="text-gray-400 text-lg mb-8 leading-relaxed">
+                <h2 className="text-2xl md:text-3xl lg:text-5xl font-serif text-white mb-4 md:mb-6 uppercase tracking-tight leading-none">{service.title}</h2>
+                <p className="text-gray-400 text-base md:text-lg mb-6 md:mb-8 leading-relaxed">
                   {service.description}
                 </p>
 
@@ -234,20 +234,20 @@ const Services = () => {
                   ))}
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 mb-6 md:mb-10">
                   {service.features.map((feature, i) => (
                     <div key={i} className="flex items-center space-x-3 text-gray-300">
                       <div className="w-6 h-6 rounded-full bg-accent/15 border border-accent/30 flex items-center justify-center shrink-0">
                         <Check size={12} className="text-accent" />
                       </div>
-                      <span className="text-sm tracking-wide">{feature}</span>
+                  <span className="text-sm md:text-base tracking-wide">{feature}</span>
                     </div>
                   ))}
                 </div>
                 <div className="bg-black/30 border border-white/10 p-6 md:p-8 rounded-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 group hover:border-accent/70 transition-colors">
                   <div>
                     <span className="text-accent uppercase text-xs tracking-widest block mb-2 font-bold">Pricing Guide</span>
-                    <h4 className="text-2xl font-serif text-white">{service.price}</h4>
+                  <h4 className="text-lg md:text-2xl font-serif text-white">{service.price}</h4>
                     <p className="text-gray-500 text-sm mt-2">Final quote depends on date, location, duration, and deliverables.</p>
                   </div>
                   <Link to="/contact" className="btn-primary group-hover:scale-105 transition-transform px-10 whitespace-nowrap">Book This Service</Link>
@@ -288,12 +288,12 @@ const Services = () => {
           ))}
         </div>
 
-        <section className="mt-32 border border-white/10 bg-gradient-to-r from-white/[0.07] via-white/[0.03] to-accent/10 p-8 md:p-12">
+        <section className="mt-24 md:mt-32 border border-white/10 bg-gradient-to-r from-white/[0.07] via-white/[0.03] to-accent/10 p-6 md:p-8 lg:p-12">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div className="max-w-3xl">
               <span className="text-accent uppercase tracking-[0.35em] text-xs font-bold block mb-4">Plan Your Shoot</span>
-              <h2 className="text-3xl md:text-5xl font-serif text-white mb-5">Need a custom service combination?</h2>
-              <p className="text-gray-400 text-lg leading-relaxed">
+              <h2 className="text-2xl md:text-3xl lg:text-5xl font-serif text-white mb-3 md:mb-5">Need a custom service combination?</h2>
+              <p className="text-gray-400 text-base md:text-lg leading-relaxed">
                 Combine photography, videography, drone, LED display, studio props, and outdoor coverage into one clean package for your event.
               </p>
             </div>
